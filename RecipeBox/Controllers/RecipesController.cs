@@ -49,6 +49,19 @@ public class RecipesController : Controller
 
         ViewBag.Category = recipe.Category;
 
+        // se păstrează doar ingredientele rețetei afișate
+        var ingredients = new List<Ingredient>();
+
+        foreach (var ingredient in db.Ingredients)
+        {
+            if (ingredient.RecipeId == id)
+            {
+                ingredients.Add(ingredient);
+            }
+        }
+
+        ViewBag.Ingredients = ingredients;
+
         return View();
     }
 
@@ -70,7 +83,8 @@ public class RecipesController : Controller
         {
             db.Recipes.Add(recipe);
             db.SaveChanges();
-            return RedirectToAction("Index");
+            // după salvare se deschide rețeta, pentru a adăuga ingredientele
+            return RedirectToAction("Show", new { id = recipe.Id });
         }
         catch (Exception)
         {
@@ -117,7 +131,6 @@ public class RecipesController : Controller
         {
             recipe.Title = requestRecipe.Title;
             recipe.Description = requestRecipe.Description;
-            recipe.Ingredients = requestRecipe.Ingredients;
             recipe.Instructions = requestRecipe.Instructions;
             recipe.PrepTimeMinutes = requestRecipe.PrepTimeMinutes;
             recipe.Servings = requestRecipe.Servings;

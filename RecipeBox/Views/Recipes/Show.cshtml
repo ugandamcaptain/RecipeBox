@@ -39,6 +39,34 @@
 
         <br />
 
+        <h5>Ingrediente</h5>
+        @foreach (var ingredient in ViewBag.Ingredients)
+        {
+            <div class="d-flex justify-content-between mb-2">
+
+                <span>@ingredient.Name</span>
+
+                <form method="post" action="/Ingredients/Delete/@ingredient.Id">
+
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Șterge</button>
+
+                </form>
+
+            </div>
+        }
+
+        <form method="post" action="/Ingredients/New">
+
+            <input type="hidden" name="RecipeId" value="@ViewBag.Recipe.Id" />
+
+            <input class="form-control mb-2" type="text" name="Name" placeholder="Ingredient nou" />
+
+            <button class="btn btn-sm btn-success" type="submit">Adaugă ingredientul</button>
+
+        </form>
+
+        <br />
+
         <h5>Mod de preparare</h5>
         <div style="white-space: pre-line">@ViewBag.Recipe.Instructions</div>
 

@@ -13,9 +13,6 @@ public class Recipe
     [Required(ErrorMessage = "Descrierea rețetei este obligatorie")]
     public string Description { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Ingredientele sunt obligatorii")]
-    public string Ingredients { get; set; } = string.Empty;
-
     [Required(ErrorMessage = "Modul de preparare este obligatoriu")]
     public string Instructions { get; set; } = string.Empty;
 
@@ -33,6 +30,7 @@ public class Recipe
 
     public virtual Category Category { get; set; } = null!;
 
-    // o rețetă are mai multe recenzii
     public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
+
+    public virtual ICollection<Ingredient> Ingredients { get; set; } = new List<Ingredient>();
 }
