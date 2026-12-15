@@ -37,3 +37,7 @@ body {
 #resend-confirmation {
     display: none;
 }
+
+#forgot-password {
+    display: none;
+}

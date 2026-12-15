@@ -4,7 +4,23 @@
 
 <div class="text-center">
     <h1 class="display-4">RecipeBox</h1>
-    <p>Colecția ta de rețete, organizată pe categorii.</p>
+    <p id="tagline"></p>
+
+    <script>
+        const texts = [
+            "De ce aveți poftă azi?",
+            "Colecția ta de rețete, organizată pe categorii.",
+            "Gusturi autentice!",
+            "În curând la ProTV!"
+        ];
+
+        const randomIndex = Math.floor(Math.random() * texts.length);
+        document.getElementById("tagline").textContent = texts[randomIndex];
+    </script>
+
+
+
+
     <a class="btn btn-success" href="/Recipes/Index">Vezi rețetele</a>
     <a class="btn btn-outline-success" href="/Recipes/New">Adaugă o rețetă</a>
 </div>
