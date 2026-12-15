@@ -13,8 +13,6 @@ public class ReviewsController : Controller
         db = context;
     }
 
-    // Se adaugă o recenzie nouă; formularul se află în Views/Recipes/Show.cshtml
-    // Data se completează în Controller, nu se primește din formular
     [HttpPost]
     public IActionResult New(Review review)
     {
@@ -29,13 +27,10 @@ public class ReviewsController : Controller
         }
         catch (Exception)
         {
-            // de exemplu: conținut gol sau rețetă inexistentă
             return RedirectToAction("Show", "Recipes", new { id = review.RecipeId });
         }
     }
 
-    // Se afișează formularul de editare a unei recenzii
-    // HttpGet implicit
     public IActionResult Edit(int id)
     {
         Review? review = db.Reviews.Find(id);
@@ -50,7 +45,6 @@ public class ReviewsController : Controller
         return View();
     }
 
-    // Se salvează recenzia modificată
     [HttpPost]
     public IActionResult Edit(int id, Review requestReview)
     {
@@ -75,7 +69,6 @@ public class ReviewsController : Controller
         }
     }
 
-    // Se șterge o recenzie și se revine la pagina rețetei
     [HttpPost]
     public IActionResult Delete(int id)
     {

@@ -15,16 +15,9 @@ public class Recipe
 
     [Required(ErrorMessage = "Modul de preparare este obligatoriu")]
     public string Instructions { get; set; } = string.Empty;
-
-    // timpul de preparare, în minute
     public int PrepTimeMinutes { get; set; }
-
-    // numărul de porții
     public int Servings { get; set; }
 
-    // relație configurată folosind convențiile de nume din EF:
-    // cheia externă CategoryId + proprietatea de navigare Category
-    // cheia este obligatorie (int), deci ștergerea unei categorii șterge în cascadă și rețetele ei
     [Required(ErrorMessage = "Categoria este obligatorie")]
     public int CategoryId { get; set; }
 

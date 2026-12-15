@@ -14,9 +14,6 @@ public class RecipesController : Controller
         db = context;
     }
 
-    // Se afișează lista tuturor rețetelor, împreună cu categoria din care fac parte,
-    // în ordine alfabetică
-    // HttpGet implicit
     public IActionResult Index()
     {
         var recipes = from recipe in db.Recipes.Include(r => r.Category)
@@ -28,9 +25,6 @@ public class RecipesController : Controller
         return View();
     }
 
-    // Se afișează o singură rețetă în funcție de id-ul ei, împreună cu categoria
-    // din care face parte și cu toate recenziile asociate (în ordinea postării)
-    // HttpGet implicit
     public IActionResult Show(int id)
     {
         Recipe? recipe = db.Recipes
@@ -38,8 +32,6 @@ public class RecipesController : Controller
                            .Include(r => r.Reviews.OrderBy(rv => rv.Date))
                            .Where(r => r.Id == id)
                            .FirstOrDefault();
-
-        // FirstOrDefault returnează null dacă nu există rețeta cu id-ul dat
         if (recipe is null)
         {
             return NotFound();
@@ -49,7 +41,6 @@ public class RecipesController : Controller
 
         ViewBag.Category = recipe.Category;
 
-        // se păstrează doar ingredientele rețetei afișate
         var ingredients = new List<Ingredient>();
 
         foreach (var ingredient in db.Ingredients)
@@ -65,9 +56,6 @@ public class RecipesController : Controller
         return View();
     }
 
-    // Se afișează formularul în care se completează datele unei rețete,
-    // împreună cu selectarea categoriei din care face parte
-    // HttpGet implicit
     public IActionResult New()
     {
         ViewBag.Categories = db.Categories.OrderBy(c => c.CategoryName).ToList();
@@ -75,7 +63,6 @@ public class RecipesController : Controller
         return View();
     }
 
-    // Se adaugă rețeta în baza de date
     [HttpPost]
     public IActionResult New(Recipe recipe)
     {
@@ -83,7 +70,6 @@ public class RecipesController : Controller
         {
             db.Recipes.Add(recipe);
             db.SaveChanges();
-            // după salvare se deschide rețeta, pentru a adăuga ingredientele
             return RedirectToAction("Show", new { id = recipe.Id });
         }
         catch (Exception)
@@ -92,9 +78,6 @@ public class RecipesController : Controller
         }
     }
 
-    // Se editează o rețetă existentă; categoria se selectează dintr-un dropdown
-    // HttpGet implicit
-    // Se afișează formularul împreună cu datele rețetei din baza de date
     public IActionResult Edit(int id)
     {
         Recipe? recipe = db.Recipes
@@ -116,7 +99,6 @@ public class RecipesController : Controller
         return View();
     }
 
-    // Se salvează în baza de date rețeta modificată
     [HttpPost]
     public IActionResult Edit(int id, Recipe requestRecipe)
     {
@@ -142,12 +124,10 @@ public class RecipesController : Controller
         }
         catch (Exception)
         {
-            // id-ul se transmite ca valoare de rută: /Recipes/Edit/{id}
             return RedirectToAction("Edit", new { id });
         }
     }
 
-    // Se șterge o rețetă din baza de date (recenziile ei se șterg în cascadă)
     [HttpPost]
     public IActionResult Delete(int id)
     {

@@ -15,7 +15,6 @@ public class HomeController : Controller
     {
         return View();
     }
-    // ne trebuie comentarii?
 
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

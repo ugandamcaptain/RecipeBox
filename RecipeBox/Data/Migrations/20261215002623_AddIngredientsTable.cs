@@ -4,10 +4,8 @@
 
 namespace RecipeBox.Data.Migrations
 {
-    /// <inheritdoc />
     public partial class AddIngredientsTable : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
@@ -40,7 +38,6 @@ namespace RecipeBox.Data.Migrations
                 column: "RecipeId");
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(

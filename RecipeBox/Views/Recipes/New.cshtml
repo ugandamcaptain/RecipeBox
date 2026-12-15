@@ -11,7 +11,6 @@
 }
 else
 {
-    @* name-urile câmpurilor trebuie să coincidă cu numele proprietăților din Model (model binding) *@
     <form method="post" action="/Recipes/New">
 
         <label>Titlul rețetei</label>
@@ -31,10 +30,6 @@ else
 
         <label>Selectați categoria</label>
 
-        @*
-        name="CategoryId" este atributul trimis către Controller prin POST
-        value conține id-ul categoriei, iar în dropdown se afișează numele categoriei
-        *@
         <select class="form-select mb-3" name="CategoryId">
 
             @foreach (var item in ViewBag.Categories)

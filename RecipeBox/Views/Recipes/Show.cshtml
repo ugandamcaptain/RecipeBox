@@ -129,12 +129,11 @@
 
 <br />
 
-@* Afișarea formularului în care se poate adăuga o recenzie *@
+
 <h5>Adaugă o recenzie</h5>
 
 <form method="post" action="/Reviews/New">
 
-    @* id-ul rețetei se trimite ascuns; name trebuie să fie exact RecipeId (model binding) *@
     <input type="hidden" name="RecipeId" value="@ViewBag.Recipe.Id" />
 
     <textarea class="form-control mb-3" name="Content" rows="3" placeholder="Scrie recenzia ta..."></textarea>

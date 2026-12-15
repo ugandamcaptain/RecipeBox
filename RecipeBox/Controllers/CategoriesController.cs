@@ -92,8 +92,6 @@ public class CategoriesController : Controller
         }
     }
 
-    // La ștergerea unei categorii se șterg automat și toate rețetele
-    // din categoria respectivă (cheia externă CategoryId are ON DELETE CASCADE)
     [HttpPost]
     public IActionResult Delete(int id)
     {
